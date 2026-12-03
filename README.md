@@ -39,7 +39,10 @@ flowchart LR
   D --> E[packages/ui<br/>shadcn/ui + Radix + Motion]
   E --> F[packages/games<br/>8 mechanics + game configs]
   F --> G[apps/web<br/>Next.js]
+  E --> V[packages/avatar<br/>profiles + builder]
+  V --> G
   E -.-> S[Storybook]
+  V -.-> S
   F -.-> S
 ```
  
@@ -52,6 +55,7 @@ flowchart LR
 │  │  ├─ src/             JSON exported from Figma (source of truth)
 │  │  └─ dist/tokens.css  generated, never edited by hand
 │  ├─ ui/                 base components + stories
+│  ├─ avatar/             avatar parts, AvatarBuilder, profiles
 │  └─ games/
 │     ├─ mechanics/       MatchBoard, ListenAndTap, SortIntoBins…
 │     └─ content/         one config file per topic and game
@@ -96,6 +100,27 @@ export const vowels: GameConfig<'match'> = {
 };
 ```
  
+## Player profiles and avatars
+ 
+Each child picks who's playing from a home screen of big avatars, then builds their own character. Up to 4 profiles per device, each with its own progress and stars.
+ 
+| Category | Options |
+| --- | --- |
+| Skin tone | 8 tones, from the `avatar/skin` Figma variable collection |
+| Hairstyle | 10 styles (short, long, curly, afro, braids, pigtails, bun, bangs, buzz cut, no hair), none labeled by gender |
+| Hair color | 5 natural colors + 3 fantasy colors |
+| Eyes | 4 shapes, 6 colors |
+| Expression | Happy, surprised, thinking, celebrating (reused as in-game feedback) |
+| Outfit | T-shirt in 6 topic colors |
+| Accessories | Glasses, hearing aids, hat, headband, bow |
+ 
+How it's built:
+ 
+- **Layered SVG:** back hair, face, eyes, mouth, front hair, outfit and accessories are separate components.
+- **Color through CSS variables:** parts are filled with `var(--avatar-skin)`, `var(--avatar-hair)` and `var(--avatar-eyes)`, so 10 hairstyles cover 80 hair combinations without redrawing.
+- **Typed model:** `AvatarConfig` stores part ids plus a `schemaVersion`, and is validated when read from `localStorage`.
+- **Components:** `AvatarRenderer` (pure config → SVG), `AvatarBuilder` (step-by-step with Radix Tabs and Motion transitions), `ProfilePicker`, `ProfileCard`, all in `packages/avatar`.
+- **Grown-up actions:** typing a name and deleting a profile sit behind the parent gate.
 ## Accessibility and child-centered UX
  
 - **No reading required:** every instruction is spoken, with a replay button always visible.
@@ -107,7 +132,7 @@ export const vowels: GameConfig<'match'> = {
 - **Parent gate:** settings sit behind a 3-second press-and-hold.
 ## Privacy
  
-No accounts, no cookies, no tracking analytics. Progress is stored only in the browser (`localStorage`), so no personal data about children is collected.
+Profiles are local: no email, no password, no server. Avatars and progress are stored only in the browser (`localStorage`), with no cookies and no tracking analytics, so no personal data about children is collected or sent anywhere.
  
 ## Getting started
  
@@ -136,16 +161,16 @@ pnpm storybook    # Storybook at http://localhost:6006
 - [ ] Component library documented in Storybook
 - [ ] MVP: Match, Listen and tap, Sort with one real game each
 - [ ] Remaining mechanics and the full 20-game catalog
+- [ ] Player profiles and avatar builder
 - [ ] Topic videos and recorded audio
 - [ ] Accessibility and end-to-end testing pass
+
 ## How I used AI
  
 I used Cursor with project rules in `.cursor/rules` for scaffolding, refactors and test writing. Design decisions, the token architecture, the game mechanics and all illustrations are my own work. The case study covers where AI helped and where it didn't.
  
-## About
- 
-Designed, illustrated and built by **Paula Andrea Martinez Giraudo** · Design Engineer, Berlin
  
 ## License
  
 Code: MIT. Illustrations, audio and video: © Paula, all rights reserved. They may not be reused without permission.
+Designed, illustrated and built by **Paula Andrea Martinez Giraudo** · Design Engineer, Berlin
