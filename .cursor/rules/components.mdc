@@ -1,0 +1,12 @@
+---
+description: Rules for UI, avatar and game components
+globs: packages/**/*.tsx, apps/web/src/**/*.tsx
+alwaysApply: false
+---
+
+- Follow the repo conventions in the root `AGENTS.md`.
+- Use semantic token classes (`bg-surface`, `text-ink`, `bg-accent`), never raw hex or arbitrary values like `p-[13px]`.
+- Interactive elements are real `<button>`s or Radix primitives, with an accessible name.
+- Minimum touch target: 64 px. Use the `target-size` token once it exists.
+- Animations use `motion/react` and must check `useReducedMotion()`.
+- A new component in `packages/*` needs a `*.stories.tsx` next to it.

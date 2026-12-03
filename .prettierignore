@@ -1,0 +1,10 @@
+pnpm-lock.yaml
+node_modules/
+.next/
+out/
+dist/
+build/
+storybook-static/
+coverage/
+**/next-env.d.ts
+apps/web/AGENTS.md
