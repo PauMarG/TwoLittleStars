@@ -4,7 +4,7 @@
 
 Twenty games, grouped by topic, each topic introduced by a short explainer video. Every illustration is hand-drawn by me, and every color, space and radius on screen comes from Figma variables through an automated token pipeline.
 
-[Live app](https://example.com) · [Storybook](https://example.com/storybook) · [Figma file](https://figma.com/) · [Case study](https://example.com/case-study)
+[Live app](https://twolittlestars.vercel.app) · [Storybook](https://example.com/storybook) · [Figma file](https://figma.com/) · [Case study](https://example.com/case-study)
 
 ![Gameplay demo](./docs/demo.gif)
 
